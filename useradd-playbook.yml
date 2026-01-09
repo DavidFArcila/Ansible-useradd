@@ -1,0 +1,11 @@
+---
+- name: Add user james to all web servers
+  hosts: webservers
+  become: true
+  tasks:
+    - name: Ensure user james exists
+      ansible.builtin.user:
+        name: james
+        state: present
+        shell: /bin/bash
+        create_home: yes
